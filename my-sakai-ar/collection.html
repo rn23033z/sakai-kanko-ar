@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>図鑑・コレクション - 堺観光ARアプリ</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/collection.css?v=2">
+</head>
+<body>
+
+  <!-- ==================== 1. 固定ヘッダー ==================== -->
+  <header class="app-header">
+    <a href="index.html" class="header-title" style="text-decoration: none;">
+      <h1>堺観光ARアプリ</h1>
+      <span>Sakai Tourism AR App</span>
+    </a>
+    <button class="hamburger-btn" id="open-menu-btn" aria-label="メニューを開く">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <!-- ==================== 2. 右からスライドするサイドメニュー ==================== -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <nav class="drawer-menu" id="drawer-menu">
+    <button class="close-btn" id="close-menu-btn" aria-label="メニューを閉じる">✕</button>
+    <ul class="drawer-nav-list">
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="camera.html">カメラ起動</a></li>
+      <li><a href="collection.html">図鑑</a></li>
+      <li><a href="search.html">観光解説</a></li>
+      <li><a href="announce.html">お知らせ</a></li>
+      <li><a href="news.html">ニュース</a></li>
+      <li><a href="contact.html">お問い合わせ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== 3. メインコンテンツ ==================== -->
+  <main class="collection-main">
+
+    <!-- 見出しエリア & 戻るボタン -->
+    <div class="collection-header-row">
+      <div class="section-badge">
+        <span class="badge-ja">図鑑</span>
+        <span class="badge-en">Collection</span>
+      </div>
+      <button id="sub-back-btn" class="sub-back-btn" style="display: none;" onclick="showMenuScreen()">
+        ← 選択へ戻る
+      </button>
+    </div>
+
+    <!-- ① 選択メニュー画面 (初期表示) -->
+    <section id="screen-select" class="collection-screen active">
+      <div class="select-card-list">
+        <!-- スタンプ帳ボタン -->
+        <button class="select-big-card" onclick="showStampScreen()">
+          <div class="select-card-icon">
+            <svg viewBox="0 0 100 100" class="kofun-icon">
+              <circle cx="50" cy="50" r="46" fill="none" stroke="#e61c1c" stroke-width="3"/>
+              <path d="M50 18 C36 18 28 28 28 40 C28 48 33 54 36 58 L22 82 L78 82 L64 58 C67 54 72 48 72 40 C72 28 64 18 50 18 Z" fill="#e61c1c"/>
+            </svg>
+          </div>
+          <div class="select-card-texts">
+            <span class="select-title-ja">スタンプ帳</span>
+            <span class="select-title-en">stamp book</span>
+          </div>
+        </button>
+
+        <!-- キャラ図鑑ボタン -->
+        <button class="select-big-card" onclick="showCharaScreen()">
+          <div class="select-card-icon">
+            <img src="images/characters/Chara-01.png" alt="キャラ図鑑" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+            <div class="fallback-chara-icon" style="display:none;">🔫</div>
+          </div>
+          <div class="select-card-texts">
+            <span class="select-title-ja">キャラ図鑑</span>
+            <span class="select-title-en">Character Guide</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ② スタンプ帳画面 (6枠グリッド) -->
+    <section id="screen-stamps" class="collection-screen">
+      <div class="stamp-grid-6" id="stamp-grid-container"></div>
+    </section>
+
+    <!-- ③ キャラ図鑑画面 (縦スクロール一覧) -->
+    <section id="screen-characters" class="collection-screen">
+      <div class="chara-vertical-list" id="chara-list-container"></div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. 下部固定ナビゲーションバー ==================== -->
+  <nav class="bottom-nav">
+    <a href="search.html" class="bottom-nav-btn nav-left">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <div class="nav-label-box">
+        <span class="nav-label-ja">観光解説</span>
+        <span class="nav-label-en">Visual Search</span>
+      </div>
+    </a>
+
+    <a href="camera.html" class="bottom-nav-btn nav-center-camera" aria-label="カメラ起動">
+      <div class="camera-icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+      </div>
+    </a>
+
+    <a href="collection.html" class="bottom-nav-btn nav-right">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line></svg>
+      <div class="nav-label-box">
+        <span class="nav-label-ja">図鑑</span>
+        <span class="nav-label-en">Collection</span>
+      </div>
+    </a>
+  </nav>
+
+  <script src="js/collection-data.js?v=2"></script>
+  <script src="js/collection.js?v=2"></script>
+</body>
+</html>
