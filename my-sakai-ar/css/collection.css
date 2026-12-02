@@ -1,0 +1,324 @@
+/* ==========================================
+   図鑑・コレクションページ専用スタイル（完全版）
+   ========================================== */
+.collection-main {
+  padding: 16px 16px 30px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.collection-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+}
+
+.sub-back-btn {
+  background-color: #ffffff;
+  color: var(--primary-blue);
+  border: 2px solid var(--primary-blue);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* 画面切り替え制御 */
+.collection-screen {
+  display: none;
+}
+.collection-screen.active {
+  display: block;
+}
+
+/* ==========================================
+   ① 選択メニュー画面 (スタンプ帳 / キャラ図鑑)
+   ========================================== */
+.select-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: 10px;
+}
+
+.select-big-card {
+  width: 100%;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 26px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.select-big-card:active {
+  transform: scale(0.98);
+}
+
+.select-card-icon {
+  width: 105px;
+  height: 105px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.kofun-icon {
+  width: 100%;
+  height: 100%;
+}
+
+.select-card-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+.fallback-chara-icon {
+  width: 100%;
+  height: 100%;
+  background: #eee;
+  border-radius: 6px;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.select-card-texts {
+  flex: 1;
+  text-align: center;
+  padding-left: 10px;
+}
+
+.select-title-ja {
+  display: block;
+  font-size: 30px;
+  font-weight: 900;
+  color: #111111;
+  letter-spacing: 1px;
+}
+
+.select-title-en {
+  display: block;
+  font-size: 20px;
+  font-weight: 800;
+  color: #111111;
+  margin-top: 2px;
+}
+
+/* ==========================================
+   ② スタンプ帳画面 (2列 × 3行 = 6枠)
+   ========================================== */
+.stamp-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.stamp-slot-card {
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 14px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  min-height: 175px;
+}
+
+.stamp-circle-area {
+  width: 115px;
+  height: 115px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.stamp-circle-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.stamp-dashed-circle {
+  width: 106px;
+  height: 106px;
+  border-radius: 50%;
+  border: 2.5px dashed #e61c1c;
+}
+
+.stamp-spot-name {
+  margin-top: 10px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #111111;
+  text-align: center;
+  line-height: 1.2;
+  min-height: 18px;
+}
+
+/* ==========================================
+   ③ キャラ図鑑画面 (縦スクロール一覧)
+   ========================================== */
+.chara-vertical-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.chara-guide-card {
+  background-color: #ffffff;
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chara-card-top {
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14px;
+  align-items: flex-start;
+}
+
+/* 左側：画像と会える場所（PC画面でも広がりすぎないよう最大幅を制限） */
+.chara-left-col {
+  width: 42%;
+  max-width: 160px;
+  flex-shrink: 0;
+}
+
+/* ★画像枠：固定の縦横比をなくし、上下左右すべてが枠内に収まる設定 */
+.chara-img-box {
+  width: 100%;
+  height: 160px;
+  background-color: #f4f4f4;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.chara-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain !important;
+  display: block;
+}
+
+/* 未獲得時の「？」ボックス */
+.chara-img-box.locked {
+  background-color: #cccccc;
+  border: none;
+  padding: 0;
+}
+
+.chara-unknown-mark {
+  font-size: 72px;
+  font-weight: 900;
+  color: #000000;
+}
+
+.chara-location-box {
+  margin-top: 8px;
+  font-size: 14px;
+  font-weight: 900;
+  color: #111111;
+  line-height: 1.35;
+}
+
+/* 右側：名前と説明文 */
+.chara-right-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.chara-name {
+  font-size: 22px;
+  font-weight: 900;
+  color: #111111;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+
+.chara-desc {
+  font-size: 14px;
+  font-weight: 800;
+  color: #222222;
+  line-height: 1.55;
+}
+
+/* 下部：チャット・一緒にカメラボタン */
+.chara-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.chara-action-btn {
+  background-color: #4aa3eb;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.chara-action-btn:active {
+  opacity: 0.8;
+}
+
+.btn-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  line-height: 1.15;
+}
+
+.btn-ja-main {
+  font-size: 16px;
+  font-weight: 900;
+}
+
+.btn-ja-sub {
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.btn-en-sub {
+  font-size: 10px;
+  font-weight: bold;
+  margin-top: 2px;
+}
+
+.btn-svg-icon {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  fill: #ffffff;
+}
+
+/* 未獲得時の無効化（灰色）ボタン */
+.chara-action-btn.disabled {
+  background-color: #8c8c8c;
+  pointer-events: none;
+  cursor: default;
+}
