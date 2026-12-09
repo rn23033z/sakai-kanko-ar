@@ -1,11 +1,11 @@
 /**
  * js/main.js
- * ホーム画面の動的制御スクリプト
+ * ホーム画面の動的制御スクリプト（ローカル＆Web両対応・完全版）
  */
 
 document.addEventListener('DOMContentLoaded', () => {
 
-// ==========================================
+  // ==========================================
   // 1. スライダーの初期化と自動切り替え (手動タップ対応)
   // ==========================================
   const sliderContainer = document.getElementById('hero-slider');
@@ -13,9 +13,8 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentSlide = 0;
   let slideInterval = null;
 
-  if (HERO_SLIDES && HERO_SLIDES.length > 0) {
+  if (typeof HERO_SLIDES !== 'undefined' && HERO_SLIDES.length > 0 && sliderContainer && dotsContainer) {
 
-    // 指定した番号のスライドを表示する関数
     function goToSlide(index) {
       const slides = document.querySelectorAll('.slide-item');
       const dots = document.querySelectorAll('.dot');
@@ -31,7 +30,6 @@ document.addEventListener('DOMContentLoaded', () => {
       dots[currentSlide].classList.add('active');
     }
 
-    // 自動スライドを開始（タイマーリセット機能付き）
     function startAutoSlide() {
       if (slideInterval) clearInterval(slideInterval);
       slideInterval = setInterval(() => {
@@ -40,9 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }, 3500);
     }
 
-    // スライドとドット要素の生成
     HERO_SLIDES.forEach((slide, index) => {
-      // スライド画像要素
       const slideDiv = document.createElement('div');
       slideDiv.className = `slide-item ${index === 0 ? 'active' : ''}`;
       slideDiv.style.backgroundImage = `url('${slide.imageUrl}')`;
@@ -54,33 +50,40 @@ document.addEventListener('DOMContentLoaded', () => {
       slideDiv.appendChild(titleDiv);
       sliderContainer.appendChild(slideDiv);
 
-      // ドット要素
       const dot = document.createElement('div');
       dot.className = `dot ${index === 0 ? 'active' : ''}`;
-      
-      // ★ ドットのタップ（クリック）イベント
+
       dot.addEventListener('click', () => {
         goToSlide(index);
-        startAutoSlide(); // タップ後、タイマーをリセットして3.5秒カウントし直す
+        startAutoSlide();
       });
 
       dotsContainer.appendChild(dot);
     });
 
-    // 自動切り替えスタート
     startAutoSlide();
   }
 
-// ==========================================
-  // 2. カードリストの生成 (お知らせ/ニュース/お問い合わせ)
   // ==========================================
-  function renderCards(containerId, dataList, pageUrl) {
+  // 2. カードリストの生成 (新しい順に上位5件まで自動表示)
+  // ==========================================
+  function renderCards(containerId, dataList, pageUrl, limitCount = 5) {
     const container = document.getElementById(containerId);
     if (!container || !dataList) return;
 
-    // 各記事のカード
-    const itemsHtml = dataList.map(item => `
-      <a href="${pageUrl}" class="content-card">
+    // 日付が新しい順に並べ替え（'YYYY.MM.DD' 形式に対応）
+    const sortedList = [...dataList].sort((a, b) => {
+      const dateA = String(a.date || '').replace(/\./g, '');
+      const dateB = String(b.date || '').replace(/\./g, '');
+      return dateB.localeCompare(dateA);
+    });
+
+    // 上位 limitCount 件（5件）まで切り出し
+    const displayList = sortedList.slice(0, limitCount);
+
+    // ローカル(file://)でもWeb(https://)でも確実にIDを渡すためハッシュ(#detail-ID)を使用
+    const itemsHtml = displayList.map(item => `
+      <a href="${pageUrl}#detail-${item.id}" class="content-card" onclick="try{sessionStorage.setItem('open_article_id','${item.id}')}catch(e){}">
         <div class="card-title">${item.title}</div>
         <div class="card-date">${item.date}</div>
       </a>
@@ -88,7 +91,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 一番最後に追加する「もっと見る」カード
     const moreCardHtml = `
-      <a href="${pageUrl}" class="content-card more-card">
+      <a href="${pageUrl}" class="content-card more-card" onclick="try{sessionStorage.removeItem('open_article_id')}catch(e){}">
         <div class="more-card-inner">
           <span>もっと見る</span>
           <span class="more-arrow">→</span>
@@ -96,13 +99,18 @@ document.addEventListener('DOMContentLoaded', () => {
       </a>
     `;
 
-    // 記事カード群の最後につなげて挿入
     container.innerHTML = itemsHtml + moreCardHtml;
   }
 
-  renderCards('announce-list', ANNOUNCEMENTS_DATA, 'announce.html');
-  renderCards('news-list', NEWS_DATA, 'news.html');
-  renderCards('contact-list', CONTACT_DATA, 'contact.html');
+  if (typeof ANNOUNCEMENTS_DATA !== 'undefined') {
+    renderCards('announce-list', ANNOUNCEMENTS_DATA, 'announce.html', 5);
+  }
+  if (typeof NEWS_DATA !== 'undefined') {
+    renderCards('news-list', NEWS_DATA, 'news.html', 5);
+  }
+  if (typeof CONTACT_DATA !== 'undefined') {
+    renderCards('contact-list', CONTACT_DATA, 'contact.html', 5);
+  }
 
   // ==========================================
   // 3. ハンバーガーメニューの開閉制御
@@ -113,13 +121,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const drawerOverlay = document.getElementById('drawer-overlay');
 
   function openMenu() {
-    drawerMenu.classList.add('active');
-    drawerOverlay.classList.add('active');
+    if (drawerMenu) drawerMenu.classList.add('active');
+    if (drawerOverlay) drawerOverlay.classList.add('active');
   }
 
   function closeMenu() {
-    drawerMenu.classList.remove('active');
-    drawerOverlay.classList.remove('active');
+    if (drawerMenu) drawerMenu.classList.remove('active');
+    if (drawerOverlay) drawerOverlay.classList.remove('active');
   }
 
   if (openBtn) openBtn.addEventListener('click', openMenu);
