@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <title>ニュース - 堺観光ARアプリ</title>
-  <link rel="stylesheet" href="css/style.css?v=8">
-  <link rel="stylesheet" href="css/feed.css?v=8">
+  <link rel="stylesheet" href="css/style.css?v=11">
+  <link rel="stylesheet" href="css/feed.css?v=11">
 </head>
 <body>
 
@@ -136,56 +136,80 @@
 
   <!-- ==================== 5. 記事データ＆制御スクリプト ==================== -->
   <script>
-    // ★ニュース記事データ（ここに新しい記事を書き足せます）
     const NEWS_DATA = [
       {
-        id: 'news-07',
-        title: '年末年始における堺市内観光施設の開館スケジュールまとめ',
-        date: '2026.12.09',
-        updatedDate: '2026.12.09',
-        body: '年末年始期間中の堺市内主要観光施設の休館日は以下の通りです。\n\n・さかい利晶の杜：12月29日〜1月3日 休館\n・堺伝匠館：12月29日〜1月3日 休館\n・大仙公園 日本庭園：12月29日〜1月3日 休園\n※旧堺燈台は屋外施設のため年末年始もご見学いただけます。\n\nお出かけの際は各施設の開館日をご確認のうえお越しください。'
+        id: "news-07",
+        title: "年末年始における堺市内観光施設の開館スケジュールまとめ",
+        date: "2026.12.09",
+        updatedDate: "2026.12.09",
+        lines: [
+          "年末年始期間中の堺市内主要観光施設の休館日は以下の通りです。",
+          "",
+          "・さかい利晶の杜：12月29日〜1月3日 休館",
+          "・堺伝匠館：12月29日〜1月3日 休館",
+          "・大仙公園 日本庭園：12月29日〜1月3日 休園",
+          "※旧堺燈台は屋外施設のため年末年始もご見学いただけます。",
+          "",
+          "お出かけの際は各施設の開館日をご確認のうえお越しください。"
+        ]
       },
       {
-        id: 'news-01',
-        title: '【重要】旧堺燈台 周辺整備工事に伴う一時立ち入り制限のお知らせ',
-        date: '2026.12.01',
-        updatedDate: '2026.12.03',
-        body: '旧堺燈台周辺の歩道整備工事のため、12月10日〜12月20日の期間は一部エリアへの立ち入りが制限されます。\nARマーカーの読み取りは安全柵の外側から可能です。足元にお気をつけてお越しください。'
+        id: "news-01",
+        title: "【重要】旧堺燈台 周辺整備工事に伴う一時立ち入り制限のお知らせ",
+        date: "2026.12.01",
+        updatedDate: "2026.12.03",
+        lines: [
+          "旧堺燈台周辺の歩道整備工事のため、12月10日〜12月20日の期間は一部エリアへの立ち入りが制限されます。",
+          "ARマーカーの読み取りは安全柵の外側から可能です。足元にお気をつけてお越しください。"
+        ]
       },
       {
-        id: 'news-02',
-        title: '堺の伝統工芸「刃物」体験イベントが今週末に開催決定！',
-        date: '2026.10.25',
-        updatedDate: '2026.10.25',
-        body: '堺伝匠館にて、職人の指導のもとで包丁研ぎや銘切りを体験できる特別イベントが開催されます。\n事前予約制となっておりますので、お早めにお申し込みください。'
+        id: "news-02",
+        title: "堺の伝統工芸「刃物」体験イベントが今週末に開催決定！",
+        date: "2026.10.25",
+        updatedDate: "2026.10.25",
+        lines: [
+          "堺伝匠館にて、職人の指導のもとで包丁研ぎや銘切りを体験できる特別イベントが開催されます。",
+          "事前予約制となっておりますので、お早めにお申し込みください。"
+        ]
       },
       {
-        id: 'news-03',
-        title: '秋の特別拝観：妙國寺の樹齢400年「大ソテツ」公開',
-        date: '2026.10.18',
-        updatedDate: '2026.10.19',
-        body: '織田信長ゆかりの寺院として知られる妙國寺にて、秋の特別拝観が実施されます。\n期間中は庭園のライトアップも行われます。'
+        id: "news-03",
+        title: "秋の特別拝観：妙國寺の樹齢400年「大ソテツ」公開",
+        date: "2026.10.18",
+        updatedDate: "2026.10.19",
+        lines: [
+          "織田信長ゆかりの寺院として知られる妙國寺にて、秋の特別拝観が実施されます。",
+          "期間中は庭園のライトアップも行われます。"
+        ]
       },
       {
-        id: 'news-04',
-        title: 'さかい利晶の杜 臨時休館日のお知らせ（設備点検のため）',
-        date: '2026.09.12',
-        updatedDate: '2026.09.12',
-        body: '館内設備の法定点検のため、9月24日（木）は全館臨時休館となります。\n翌日9月25日（金）からは通常通り開館いたします。'
+        id: "news-04",
+        title: "さかい利晶の杜 臨時休館日のお知らせ（設備点検のため）",
+        date: "2026.09.12",
+        updatedDate: "2026.09.12",
+        lines: [
+          "館内設備の法定点検のため、9月24日（木）は全館臨時休館となります。",
+          "翌日9月25日（金）からは通常通り開館いたします。"
+        ]
       },
       {
-        id: 'news-05',
-        title: '大仙公園 日本庭園の夜間特別開園「紅葉の灯り」開催',
-        date: '2026.09.05',
-        updatedDate: '2026.09.05',
-        body: '大仙公園内の日本庭園にて、紅葉シーズンに合わせた夜間ライトアップイベントが開催されます。'
+        id: "news-05",
+        title: "大仙公園 日本庭園の夜間特別開園「紅葉の灯り」開催",
+        date: "2026.09.05",
+        updatedDate: "2026.09.05",
+        lines: [
+          "大仙公園内の日本庭園にて、紅葉シーズンに合わせた夜間ライトアップイベントが開催されます。"
+        ]
       },
       {
-        id: 'news-06',
-        title: '百舌鳥古墳群 周遊バス「モズっち号」の秋ダイヤ運行について',
-        date: '2026.08.28',
-        updatedDate: '2026.08.28',
-        body: '観光シーズンに合わせ、土日祝日の周遊バスの増便運行を実施します。'
+        id: "news-06",
+        title: "百舌鳥古墳群 周遊バス「モズっち号」の秋ダイヤ運行について",
+        date: "2026.08.28",
+        updatedDate: "2026.08.28",
+        lines: [
+          "観光シーズンに合わせ、土日祝日の周遊バスの増便運行を実施します。"
+        ]
       }
     ];
 
@@ -195,65 +219,67 @@
     let currentPage = 1;
 
     function startFeed() {
-      allItems = [...NEWS_DATA].sort((a, b) => {
-        return String(b.date || '').replace(/\./g, '').localeCompare(String(a.date || '').replace(/\./g, ''));
+      allItems = NEWS_DATA.slice().sort(function(a, b) {
+        var dA = String(a.date || "").split(".").join("");
+        var dB = String(b.date || "").split(".").join("");
+        return dB.localeCompare(dA);
       });
-      filteredItems = [...allItems];
+      filteredItems = allItems.slice();
 
-      const yearSelect = document.getElementById('filter-year');
-      const monthSelect = document.getElementById('filter-month');
-      const keywordInput = document.getElementById('filter-keyword');
-      const resetBtn = document.getElementById('filter-reset-btn');
+      var yearSelect = document.getElementById("filter-year");
+      var monthSelect = document.getElementById("filter-month");
+      var keywordInput = document.getElementById("filter-keyword");
+      var resetBtn = document.getElementById("filter-reset-btn");
 
       if (yearSelect) {
-        const years = new Set();
-        allItems.forEach(item => {
+        var years = {};
+        allItems.forEach(function(item) {
           if (item.date && String(item.date).length >= 4) {
-            years.add(String(item.date).substring(0, 4));
+            years[String(item.date).substring(0, 4)] = true;
           }
         });
-        Array.from(years).sort((a, b) => b.localeCompare(a)).forEach(year => {
-          const opt = document.createElement('option');
+        Object.keys(years).sort(function(a, b) { return b.localeCompare(a); }).forEach(function(year) {
+          var opt = document.createElement("option");
           opt.value = year;
-          opt.textContent = year + '年';
+          opt.textContent = year + "年";
           yearSelect.appendChild(opt);
         });
-        yearSelect.addEventListener('change', applyFilters);
+        yearSelect.addEventListener("change", applyFilters);
       }
-      if (monthSelect) monthSelect.addEventListener('change', applyFilters);
-      if (keywordInput) keywordInput.addEventListener('input', applyFilters);
+      if (monthSelect) monthSelect.addEventListener("change", applyFilters);
+      if (keywordInput) keywordInput.addEventListener("input", applyFilters);
       if (resetBtn) {
-        resetBtn.addEventListener('click', () => {
-          if (yearSelect) yearSelect.value = '';
-          if (monthSelect) monthSelect.value = '';
-          if (keywordInput) keywordInput.value = '';
+        resetBtn.addEventListener("click", function() {
+          if (yearSelect) yearSelect.value = "";
+          if (monthSelect) monthSelect.value = "";
+          if (keywordInput) keywordInput.value = "";
           applyFilters();
         });
       }
 
       renderFeedList();
 
-      let targetId = '';
-      if (window.location.hash && window.location.hash.startsWith('#detail-')) {
-        targetId = window.location.hash.replace('#detail-', '');
+      var targetId = "";
+      if (window.location.hash && window.location.hash.indexOf("#detail-") === 0) {
+        targetId = window.location.hash.replace("#detail-", "");
       } else {
         try {
-          targetId = sessionStorage.getItem('open_article_id') || '';
-          sessionStorage.removeItem('open_article_id');
+          targetId = sessionStorage.getItem("open_article_id") || "";
+          sessionStorage.removeItem("open_article_id");
         } catch (e) {}
       }
 
       if (targetId) {
-        const targetItem = allItems.find(item => String(item.id) === String(targetId));
+        var targetItem = allItems.find(function(item) { return String(item.id) === String(targetId); });
         if (targetItem) {
           showDetailDOM(targetItem.id);
         }
       }
     }
 
-    window.addEventListener('hashchange', () => {
-      if (window.location.hash && window.location.hash.startsWith('#detail-')) {
-        const id = window.location.hash.replace('#detail-', '');
+    window.addEventListener("hashchange", function() {
+      if (window.location.hash && window.location.hash.indexOf("#detail-") === 0) {
+        var id = window.location.hash.replace("#detail-", "");
         showDetailDOM(id);
       } else {
         showListDOM();
@@ -261,17 +287,18 @@
     });
 
     function applyFilters() {
-      const yearVal = document.getElementById('filter-year').value;
-      const monthVal = document.getElementById('filter-month').value;
-      const keywordVal = document.getElementById('filter-keyword').value.trim().toLowerCase();
+      var yearVal = document.getElementById("filter-year").value;
+      var monthVal = document.getElementById("filter-month").value;
+      var keywordVal = document.getElementById("filter-keyword").value.trim().toLowerCase();
 
-      filteredItems = allItems.filter(item => {
-        const parts = String(item.date || '').split('.');
+      filteredItems = allItems.filter(function(item) {
+        var parts = String(item.date || "").split(".");
         if (yearVal && parts[0] !== yearVal) return false;
         if (monthVal && parts[1] !== monthVal) return false;
         if (keywordVal) {
-          const text = (String(item.title || '') + ' ' + String(item.body || '')).toLowerCase();
-          if (!text.includes(keywordVal)) return false;
+          var bodyStr = Array.isArray(item.lines) ? item.lines.join(" ") : String(item.body || "");
+          var text = (String(item.title || "") + " " + bodyStr).toLowerCase();
+          if (text.indexOf(keywordVal) === -1) return false;
         }
         return true;
       });
@@ -281,62 +308,105 @@
     }
 
     function renderFeedList() {
-      const listContainer = document.getElementById('feed-article-list');
-      const paginationBar = document.getElementById('pagination-bar');
-      const countText = document.getElementById('feed-count-text');
+      var listContainer = document.getElementById("feed-article-list");
+      var paginationBar = document.getElementById("pagination-bar");
+      var countText = document.getElementById("feed-count-text");
       if (!listContainer) return;
 
-      const totalCount = filteredItems.length;
-      if (countText) countText.textContent = '全 ' + totalCount + ' 件';
+      var totalCount = filteredItems.length;
+      if (countText) countText.textContent = "全 " + totalCount + " 件";
+
+      listContainer.innerHTML = "";
 
       if (totalCount === 0) {
-        listContainer.innerHTML = '<div class="empty-message">該当する記事が見つかりませんでした。</div>';
-        if (paginationBar) paginationBar.innerHTML = '';
+        var emptyDiv = document.createElement("div");
+        emptyDiv.className = "empty-message";
+        emptyDiv.textContent = "該当する記事が見つかりませんでした。";
+        listContainer.appendChild(emptyDiv);
+        if (paginationBar) paginationBar.innerHTML = "";
         return;
       }
 
-      const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
+      var totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
       if (currentPage > totalPages) currentPage = totalPages;
 
-      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-      const pageItems = filteredItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+      var startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      var pageItems = filteredItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
 
-      listContainer.innerHTML = pageItems.map(item => `
-        <button type="button" class="feed-list-item" onclick="openDetail('${item.id}')">
-          <div class="feed-item-meta">
-            <span class="feed-item-date">${escapeHtml(item.date)}</span>
-            <span class="feed-item-arrow">詳細を見る ＞</span>
-          </div>
-          <div class="feed-item-title">${escapeHtml(item.title)}</div>
-        </button>
-      `).join('');
+      pageItems.forEach(function(item) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "feed-list-item";
+        btn.onclick = function() { openDetail(item.id); };
 
-      if (!paginationBar || totalPages <= 1) {
-        if (paginationBar) paginationBar.innerHTML = '';
-        return;
+        var metaDiv = document.createElement("div");
+        metaDiv.className = "feed-item-meta";
+
+        var dateSpan = document.createElement("span");
+        dateSpan.className = "feed-item-date";
+        dateSpan.textContent = item.date;
+
+        var arrowSpan = document.createElement("span");
+        arrowSpan.className = "feed-item-arrow";
+        arrowSpan.textContent = "詳細を見る ＞";
+
+        metaDiv.appendChild(dateSpan);
+        metaDiv.appendChild(arrowSpan);
+
+        var titleDiv = document.createElement("div");
+        titleDiv.className = "feed-item-title";
+        titleDiv.textContent = item.title;
+
+        btn.appendChild(metaDiv);
+        btn.appendChild(titleDiv);
+        listContainer.appendChild(btn);
+      });
+
+      if (!paginationBar) return;
+      paginationBar.innerHTML = "";
+      if (totalPages <= 1) return;
+
+      var prevBtn = document.createElement("button");
+      prevBtn.type = "button";
+      prevBtn.className = "page-btn";
+      prevBtn.textContent = "＜";
+      prevBtn.disabled = (currentPage === 1);
+      prevBtn.onclick = function() { changePage(currentPage - 1); };
+      paginationBar.appendChild(prevBtn);
+
+      for (var i = 1; i <= totalPages; i++) {
+        (function(pageNum) {
+          var pBtn = document.createElement("button");
+          pBtn.type = "button";
+          pBtn.className = "page-btn" + (pageNum === currentPage ? " active" : "");
+          pBtn.textContent = String(pageNum);
+          pBtn.onclick = function() { changePage(pageNum); };
+          paginationBar.appendChild(pBtn);
+        })(i);
       }
 
-      let html = `<button type="button" class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">＜</button>`;
-      for (let i = 1; i <= totalPages; i++) {
-        html += `<button type="button" class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
-      }
-      html += `<button type="button" class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">＞</button>`;
-      paginationBar.innerHTML = html;
+      var nextBtn = document.createElement("button");
+      nextBtn.type = "button";
+      nextBtn.className = "page-btn";
+      nextBtn.textContent = "＞";
+      nextBtn.disabled = (currentPage === totalPages);
+      nextBtn.onclick = function() { changePage(currentPage + 1); };
+      paginationBar.appendChild(nextBtn);
     }
 
     function changePage(pageNum) {
       currentPage = pageNum;
       renderFeedList();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function openDetail(id) {
-      window.location.hash = 'detail-' + id;
+      window.location.hash = "detail-" + id;
       showDetailDOM(id);
     }
 
     function backToList() {
-      if (window.location.hash && window.location.hash.startsWith('#detail-')) {
+      if (window.location.hash && window.location.hash.indexOf("#detail-") === 0) {
         history.back();
       } else {
         showListDOM();
@@ -344,40 +414,49 @@
     }
 
     function showDetailDOM(id) {
-      const item = allItems.find(entry => String(entry.id) === String(id));
+      var item = allItems.find(function(entry) { return String(entry.id) === String(id); });
       if (!item) return;
 
-      const updatedHtml = item.updatedDate ? `<span>更新日: ${escapeHtml(item.updatedDate)}</span>` : '';
-      document.getElementById('feed-detail-content').innerHTML = `
-        <div class="detail-dates">
-          <span>投稿日: ${escapeHtml(item.date)}</span>
-          ${updatedHtml}
-        </div>
-        <h2 class="detail-title">${escapeHtml(item.title)}</h2>
-        <div class="detail-body">${escapeHtml(item.body || '')}</div>
-      `;
+      var container = document.getElementById("feed-detail-content");
+      container.innerHTML = "";
 
-      document.getElementById('feed-list-screen').classList.remove('active');
-      document.getElementById('feed-detail-screen').classList.add('active');
-      document.getElementById('feed-back-btn').style.display = 'inline-block';
+      var datesDiv = document.createElement("div");
+      datesDiv.className = "detail-dates";
+
+      var postSpan = document.createElement("span");
+      postSpan.textContent = "投稿日: " + item.date;
+      datesDiv.appendChild(postSpan);
+
+      if (item.updatedDate) {
+        var updSpan = document.createElement("span");
+        updSpan.textContent = "更新日: " + item.updatedDate;
+        datesDiv.appendChild(updSpan);
+      }
+
+      var titleH2 = document.createElement("h2");
+      titleH2.className = "detail-title";
+      titleH2.textContent = item.title;
+
+      var bodyDiv = document.createElement("div");
+      bodyDiv.className = "detail-body";
+      var lineChar = String.fromCharCode(10);
+      bodyDiv.textContent = Array.isArray(item.lines) ? item.lines.join(lineChar) : String(item.body || "");
+
+      container.appendChild(datesDiv);
+      container.appendChild(titleH2);
+      container.appendChild(bodyDiv);
+
+      document.getElementById("feed-list-screen").classList.remove("active");
+      document.getElementById("feed-detail-screen").classList.add("active");
+      document.getElementById("feed-back-btn").style.display = "inline-block";
       window.scrollTo(0, 0);
     }
 
     function showListDOM() {
-      document.getElementById('feed-detail-screen').classList.remove('active');
-      document.getElementById('feed-list-screen').classList.add('active');
-      document.getElementById('feed-back-btn').style.display = 'none';
+      document.getElementById("feed-detail-screen").classList.remove("active");
+      document.getElementById("feed-list-screen").classList.add("active");
+      document.getElementById("feed-back-btn").style.display = "none";
       window.scrollTo(0, 0);
-    }
-
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>')
-        .replace(/"/g, '"')
-        .replace(/'/g, ''');
     }
 
     startFeed();
