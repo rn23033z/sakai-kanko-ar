@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>お知らせ - 堺観光ARアプリ</title>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <link rel="stylesheet" href="css/feed.css?v=8">
+</head>
+<body>
+
+  <!-- ==================== 1. 固定ヘッダー ==================== -->
+  <header class="app-header">
+    <a href="index.html" class="header-title" style="text-decoration: none;">
+      <h1>堺観光ARアプリ</h1>
+      <span>Sakai Tourism AR App</span>
+    </a>
+    <button type="button" class="hamburger-btn" id="open-menu-btn" aria-label="メニューを開く"
+      onclick="document.getElementById('drawer-menu').classList.add('active'); document.getElementById('drawer-overlay').classList.add('active');">
+      <span class="bar"></span>
+      <span class="bar"></span>
+      <span class="bar"></span>
+    </button>
+  </header>
+
+  <!-- ==================== 2. 右からスライドするサイドメニュー ==================== -->
+  <div class="drawer-overlay" id="drawer-overlay"
+    onclick="document.getElementById('drawer-menu').classList.remove('active'); document.getElementById('drawer-overlay').classList.remove('active');">
+  </div>
+  <nav class="drawer-menu" id="drawer-menu">
+    <button type="button" class="close-btn" id="close-menu-btn" aria-label="メニューを閉じる"
+      onclick="document.getElementById('drawer-menu').classList.remove('active'); document.getElementById('drawer-overlay').classList.remove('active');">✕</button>
+    <ul class="drawer-nav-list">
+      <li><a href="index.html">ホーム</a></li>
+      <li><a href="camera.html">カメラ起動</a></li>
+      <li><a href="collection.html">図鑑</a></li>
+      <li><a href="search.html">観光解説</a></li>
+      <li><a href="announce.html">お知らせ</a></li>
+      <li><a href="news.html">ニュース</a></li>
+      <li><a href="contact.html">お問い合わせ</a></li>
+    </ul>
+  </nav>
+
+  <!-- ==================== 3. メインコンテンツ ==================== -->
+  <main class="feed-main">
+
+    <!-- 見出しバッジ＆戻るボタン -->
+    <div class="feed-header-row">
+      <div class="section-badge">
+        <span class="badge-ja">お知らせ</span>
+        <span class="badge-en">Announcements</span>
+      </div>
+      <button type="button" id="feed-back-btn" class="sub-back-btn" style="display: none;" onclick="backToList()">
+        ← 一覧へ戻る
+      </button>
+    </div>
+
+    <!-- ① 一覧画面 -->
+    <section id="feed-list-screen" class="feed-screen active">
+      <p class="feed-sub-desc">アプリの更新・新機能・メンテナンス情報をお知らせします。</p>
+
+      <!-- 絞り込み検索ボックス -->
+      <div class="filter-box">
+        <div class="filter-select-row">
+          <select id="filter-year" class="filter-select" aria-label="年度で絞り込み">
+            <option value="">すべての年度</option>
+          </select>
+          <select id="filter-month" class="filter-select" aria-label="月で絞り込み">
+            <option value="">すべての月</option>
+            <option value="01">1月</option>
+            <option value="02">2月</option>
+            <option value="03">3月</option>
+            <option value="04">4月</option>
+            <option value="05">5月</option>
+            <option value="06">6月</option>
+            <option value="07">7月</option>
+            <option value="08">8月</option>
+            <option value="09">9月</option>
+            <option value="10">10月</option>
+            <option value="11">11月</option>
+            <option value="12">12月</option>
+          </select>
+        </div>
+        <div class="filter-keyword-row">
+          <input type="text" id="filter-keyword" class="filter-input" placeholder="キーワードで検索（例：メンテナンス、図鑑）">
+          <button type="button" id="filter-reset-btn" class="filter-reset-btn">解除</button>
+        </div>
+      </div>
+
+      <!-- 件数表示 -->
+      <div class="feed-count-bar" id="feed-count-text">全 0 件</div>
+
+      <!-- 見出し・投稿日リスト -->
+      <div class="feed-article-list" id="feed-article-list"></div>
+
+      <!-- 自動ページネーション -->
+      <div class="pagination-bar" id="pagination-bar"></div>
+    </section>
+
+    <!-- ② 詳細画面 -->
+    <section id="feed-detail-screen" class="feed-screen">
+      <article class="detail-card" id="feed-detail-content"></article>
+      <div class="detail-bottom-nav">
+        <button type="button" class="detail-list-back-btn" onclick="backToList()">
+          ← お知らせ一覧に戻る
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 4. 下部固定ナビゲーションバー ==================== -->
+  <nav class="bottom-nav">
+    <a href="search.html" class="bottom-nav-btn nav-left">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <div class="nav-label-box">
+        <span class="nav-label-ja">観光解説</span>
+        <span class="nav-label-en">Visual Search</span>
+      </div>
+    </a>
+
+    <a href="camera.html" class="bottom-nav-btn nav-center-camera" aria-label="カメラ起動">
+      <div class="camera-icon-wrapper">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+      </div>
+    </a>
+
+    <a href="collection.html" class="bottom-nav-btn nav-right">
+      <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="2" width="16" height="20" rx="2"></rect><line x1="8" y1="6" x2="16" y2="6"></line><line x1="8" y1="10" x2="16" y2="10"></line></svg>
+      <div class="nav-label-box">
+        <span class="nav-label-ja">図鑑</span>
+        <span class="nav-label-en">Collection</span>
+      </div>
+    </a>
+  </nav>
+
+  <!-- ==================== 5. 記事データ＆制御スクリプト ==================== -->
+  <script>
+    // ★お知らせ記事データ（ここに新しい記事を書き足せます）
+    const ANNOUNCEMENTS_DATA = [
+      {
+        id: 'ann-07',
+        title: '【新機能】お知らせ・ニュースの絞り込み検索機能を追加しました',
+        date: '2026.12.09',
+        updatedDate: '2026.12.09',
+        body: 'いつも堺観光ARアプリをご利用いただきありがとうございます。\n\n本日より、お知らせページおよびニュースページにて以下の機能が使えるようになりました。\n・年度別の絞り込み\n・月別の絞り込み\n・フリーワード（キーワード）検索\n\n過去のメンテナンス情報やイベント情報の確認にご活用ください。'
+      },
+      {
+        id: 'ann-01',
+        title: '図鑑ページに「スタンプ帳」と「キャラ図鑑」機能を追加しました！',
+        date: '2026.12.05',
+        updatedDate: '2026.12.06',
+        body: '今回のアップデートにより、集めたスタンプを確認できる「スタンプ帳」と、出会ったキャラクターのプロフィールやチャット・記念撮影ができる「キャラ図鑑」をリリースしました！\n\n【遊び方】\n1. 観光スポットでカメラを起動してARキャラクターを発見\n2. スタンプとキャラクターが図鑑に自動登録\n3. 図鑑からいつでもチャットやツーショット撮影が可能\n\nぜひ堺の観光スポットを巡ってコンプリートを目指してください。'
+      },
+      {
+        id: 'ann-02',
+        title: 'ARスタンプラリー2026がスタートしました！堺の観光地を巡ろう。',
+        date: '2026.10.28',
+        updatedDate: '2026.10.28',
+        body: '堺市内の主要観光スポットを巡る「ARスタンプラリー2026」が開催中です。\n現地にあるARマーカーをカメラで読み取ると、限定スタンプとご当地キャラクターを獲得できます。'
+      },
+      {
+        id: 'ann-03',
+        title: '大仙公園エリアで新しいキャラクター「はにわくん」が登場！',
+        date: '2026.10.20',
+        updatedDate: '2026.10.22',
+        body: '大仙公園エリアのARスポットに、新しいキャラクター「はにわくん」が追加されました。\nカメラを起動して周囲を探してみてください！'
+      },
+      {
+        id: 'ann-04',
+        title: 'システムメンテナンスのお知らせ（11月1日深夜）',
+        date: '2026.10.15',
+        updatedDate: '2026.10.15',
+        body: 'サーバー設備の定期点検のため、以下の日程でメンテナンスを実施いたします。\n\n【メンテナンス日時】\n2026年11月1日（日）午前2:00〜午前4:00\n\n※作業時間中は一部機能がご利用いただけなくなります。ご不便をおかけいたしますが、よろしくお願いいたします。'
+      },
+      {
+        id: 'ann-05',
+        title: 'iOS / Android 最新ブラウザでのカメラ動作を改善しました',
+        date: '2026.09.30',
+        updatedDate: '2026.10.02',
+        body: '一部のスマートフォン端末においてARカメラの起動に時間がかかる不具合を修正しました。'
+      },
+      {
+        id: 'ann-06',
+        title: '堺観光ARアプリ ベータ版を公開しました',
+        date: '2026.08.15',
+        updatedDate: '2026.08.15',
+        body: '堺の歴史と文化をARで楽しく体験できる「堺観光ARアプリ」のテスト運用を開始しました。'
+      }
+    ];
+
+    const ITEMS_PER_PAGE = 8;
+    let allItems = [];
+    let filteredItems = [];
+    let currentPage = 1;
+
+    function startFeed() {
+      allItems = [...ANNOUNCEMENTS_DATA].sort((a, b) => {
+        return String(b.date || '').replace(/\./g, '').localeCompare(String(a.date || '').replace(/\./g, ''));
+      });
+      filteredItems = [...allItems];
+
+      const yearSelect = document.getElementById('filter-year');
+      const monthSelect = document.getElementById('filter-month');
+      const keywordInput = document.getElementById('filter-keyword');
+      const resetBtn = document.getElementById('filter-reset-btn');
+
+      if (yearSelect) {
+        const years = new Set();
+        allItems.forEach(item => {
+          if (item.date && String(item.date).length >= 4) {
+            years.add(String(item.date).substring(0, 4));
+          }
+        });
+        Array.from(years).sort((a, b) => b.localeCompare(a)).forEach(year => {
+          const opt = document.createElement('option');
+          opt.value = year;
+          opt.textContent = year + '年';
+          yearSelect.appendChild(opt);
+        });
+        yearSelect.addEventListener('change', applyFilters);
+      }
+      if (monthSelect) monthSelect.addEventListener('change', applyFilters);
+      if (keywordInput) keywordInput.addEventListener('input', applyFilters);
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          if (yearSelect) yearSelect.value = '';
+          if (monthSelect) monthSelect.value = '';
+          if (keywordInput) keywordInput.value = '';
+          applyFilters();
+        });
+      }
+
+      renderFeedList();
+
+      // URLのハッシュ(#detail-ann-01) または sessionStorage から初期表示記事を判定（ローカル＆Web両対応）
+      let targetId = '';
+      if (window.location.hash && window.location.hash.startsWith('#detail-')) {
+        targetId = window.location.hash.replace('#detail-', '');
+      } else {
+        try {
+          targetId = sessionStorage.getItem('open_article_id') || '';
+          sessionStorage.removeItem('open_article_id');
+        } catch (e) {}
+      }
+
+      if (targetId) {
+        const targetItem = allItems.find(item => String(item.id) === String(targetId));
+        if (targetItem) {
+          showDetailDOM(targetItem.id);
+        }
+      }
+    }
+
+    // ブラウザ・スマホの「戻る」操作（ハッシュ変更検知でfile://でも確実に動作）
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash && window.location.hash.startsWith('#detail-')) {
+        const id = window.location.hash.replace('#detail-', '');
+        showDetailDOM(id);
+      } else {
+        showListDOM();
+      }
+    });
+
+    function applyFilters() {
+      const yearVal = document.getElementById('filter-year').value;
+      const monthVal = document.getElementById('filter-month').value;
+      const keywordVal = document.getElementById('filter-keyword').value.trim().toLowerCase();
+
+      filteredItems = allItems.filter(item => {
+        const parts = String(item.date || '').split('.');
+        if (yearVal && parts[0] !== yearVal) return false;
+        if (monthVal && parts[1] !== monthVal) return false;
+        if (keywordVal) {
+          const text = (String(item.title || '') + ' ' + String(item.body || '')).toLowerCase();
+          if (!text.includes(keywordVal)) return false;
+        }
+        return true;
+      });
+
+      currentPage = 1;
+      renderFeedList();
+    }
+
+    function renderFeedList() {
+      const listContainer = document.getElementById('feed-article-list');
+      const paginationBar = document.getElementById('pagination-bar');
+      const countText = document.getElementById('feed-count-text');
+      if (!listContainer) return;
+
+      const totalCount = filteredItems.length;
+      if (countText) countText.textContent = '全 ' + totalCount + ' 件';
+
+      if (totalCount === 0) {
+        listContainer.innerHTML = '<div class="empty-message">該当する記事が見つかりませんでした。</div>';
+        if (paginationBar) paginationBar.innerHTML = '';
+        return;
+      }
+
+      const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filteredItems.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+      listContainer.innerHTML = pageItems.map(item => `
+        <button type="button" class="feed-list-item" onclick="openDetail('${item.id}')">
+          <div class="feed-item-meta">
+            <span class="feed-item-date">${escapeHtml(item.date)}</span>
+            <span class="feed-item-arrow">詳細を見る ＞</span>
+          </div>
+          <div class="feed-item-title">${escapeHtml(item.title)}</div>
+        </button>
+      `).join('');
+
+      if (!paginationBar || totalPages <= 1) {
+        if (paginationBar) paginationBar.innerHTML = '';
+        return;
+      }
+
+      let html = `<button type="button" class="page-btn" ${currentPage === 1 ? 'disabled' : ''} onclick="changePage(${currentPage - 1})">＜</button>`;
+      for (let i = 1; i <= totalPages; i++) {
+        html += `<button type="button" class="page-btn ${i === currentPage ? 'active' : ''}" onclick="changePage(${i})">${i}</button>`;
+      }
+      html += `<button type="button" class="page-btn" ${currentPage === totalPages ? 'disabled' : ''} onclick="changePage(${currentPage + 1})">＞</button>`;
+      paginationBar.innerHTML = html;
+    }
+
+    function changePage(pageNum) {
+      currentPage = pageNum;
+      renderFeedList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openDetail(id) {
+      window.location.hash = 'detail-' + id;
+      showDetailDOM(id);
+    }
+
+    function backToList() {
+      if (window.location.hash && window.location.hash.startsWith('#detail-')) {
+        history.back();
+      } else {
+        showListDOM();
+      }
+    }
+
+    function showDetailDOM(id) {
+      const item = allItems.find(entry => String(entry.id) === String(id));
+      if (!item) return;
+
+      const updatedHtml = item.updatedDate ? `<span>更新日: ${escapeHtml(item.updatedDate)}</span>` : '';
+      document.getElementById('feed-detail-content').innerHTML = `
+        <div class="detail-dates">
+          <span>投稿日: ${escapeHtml(item.date)}</span>
+          ${updatedHtml}
+        </div>
+        <h2 class="detail-title">${escapeHtml(item.title)}</h2>
+        <div class="detail-body">${escapeHtml(item.body || '')}</div>
+      `;
+
+      document.getElementById('feed-list-screen').classList.remove('active');
+      document.getElementById('feed-detail-screen').classList.add('active');
+      document.getElementById('feed-back-btn').style.display = 'inline-block';
+      window.scrollTo(0, 0);
+    }
+
+    function showListDOM() {
+      document.getElementById('feed-detail-screen').classList.remove('active');
+      document.getElementById('feed-list-screen').classList.add('active');
+      document.getElementById('feed-back-btn').style.display = 'none';
+      window.scrollTo(0, 0);
+    }
+
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>')
+        .replace(/"/g, '"')
+        .replace(/'/g, ''');
+    }
+
+    startFeed();
+  </script>
+</body>
+</html>
